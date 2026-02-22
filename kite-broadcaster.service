@@ -1,0 +1,22 @@
+[Unit]
+Description=Kite WebSocket Broadcaster
+After=network.target
+
+[Service]
+# The path to your compiled Go binary
+ExecStart=/usr/local/bin/kite-broadcaster
+
+# Restart policy: Always restart if the process exits
+Restart=always
+# Wait 5 seconds before restarting to prevent rapid-fire looping
+RestartSec=5s
+
+# Standard output/error logging
+StandardOutput=append:/var/log/kite-broadcaster.log
+StandardError=append:/var/log/kite-broadcaster.log
+
+# If you want to increase maximum allowed connections uncomment this
+# LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
